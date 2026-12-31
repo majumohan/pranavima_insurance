@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | Pranavima Insurance Broking Services</title>
+  <meta name="description" content="Learn about Pranavima Insurance Broking Services — an IRDAI-registered Composite Broker headquartered in Gadag, Karnataka, empowering PoSP insurance advisors across India with 51+ insurers, digital tools, and dedicated claim support." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/style.css" />
+  <link rel="stylesheet" href="../../css/motor.css" />
+  <link rel="stylesheet" href="../../css/about.css" />
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body class="page-about">
+  <!-- =========================================================
+       SHARED STICKY HEADER
+  ========================================================== -->
+  <header class="site-header scrolled" id="siteHeader">
+    <div class="container header-inner">
+      <a href="../../index.html" class="brand-logo" aria-label="Pranavima Insurance Broking Services Home">
+        <img src="../../assets/images/branding/pranavima-logo.png" alt="Pranavima Insurance Broking Services" class="brand-logo-img" />
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <div class="nav-dropdown">
+          <button class="nav-link" type="button" aria-expanded="false">
+            <span>Insurance POSP</span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="../posp/motor-insurance-posp.html">Motor Insurance POSP</a>
+            <a href="../posp/life-insurance-posp.html">Life Insurance POSP</a>
+            <a href="../posp/health-insurance-posp.html">Health Insurance POSP</a>
+            <a href="../posp/other-insurance-posp.html">Commercial Insurance POSP</a>
+            <a href="../posp/travel-insurance-posp.html">Travel Insurance POSP</a>
+            <a href="../posp/home-insurance-posp.html">Home Insurance POSP</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="nav-link" type="button" aria-expanded="false">
+            <span>Insurance Advisor in Cities</span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="../cities/insurance-advisor-bangalore.html">Bangalore</a>
+            <a href="../cities/insurance-advisor-kerala.html">Kerala</a>
+          </div>
+        </div>
+
+        <div class="nav-dropdown">
+          <button class="nav-link is-current-page" type="button" aria-expanded="false">
+            <span>Company</span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="about-us.html"><strong>About Us</strong></a>
+            <a href="contact-us.html">Contact Us</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <div class="nav-dropdown support-dropdown">
+          <button class="btn-support" type="button" aria-expanded="false">
+            <i data-lucide="headphones" class="icon-xs"></i>
+            <span>Support</span>
+            <svg class="chev" viewBox="0 0 16 16" fill="none"><path d="M4 6l4 4 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="dropdown-menu dropdown-right">
+            <a href="tel:+919876543210"><i data-lucide="phone-call" class="icon-xs"></i> 98765 43210</a>
+            <a href="mailto:hello@pranavima.com"><i data-lucide="mail" class="icon-xs"></i> hello@pranavima.com</a>
+            <a href="mailto:hello@pranavima.com"><i data-lucide="car" class="icon-xs"></i> Motor Claims Help</a>
+            <a href="mailto:hello@pranavima.com"><i data-lucide="heart-pulse" class="icon-xs"></i> Health Claims Help</a>
+          </div>
+        </div>
+
+        <button class="btn-primary btn-register" type="button" id="openRegisterModal">Register</button>
+
+        <button class="mobile-menu-toggle" type="button" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+      <div class="mobile-drawer-inner">
+        <a href="../../index.html" class="mobile-link">Home</a>
+        <a href="about-us.html" class="mobile-link"><strong>About Us</strong></a>
+        <a href="../posp/motor-insurance-posp.html" class="mobile-link">Motor Insurance POSP</a>
+        <a href="../posp/life-insurance-posp.html" class="mobile-link">Life Insurance POSP</a>
+        <a href="../posp/health-insurance-posp.html" class="mobile-link">Health Insurance POSP</a>
+        <a href="../posp/other-insurance-posp.html" class="mobile-link">Commercial Insurance POSP</a>
+        <a href="../posp/travel-insurance-posp.html" class="mobile-link">Travel Insurance POSP</a>
+        <a href="../posp/home-insurance-posp.html" class="mobile-link">Home Insurance POSP</a>
+        <a href="../cities/insurance-advisor-bangalore.html" class="mobile-link">Insurance Advisor in Bangalore</a>
+        <a href="../cities/insurance-advisor-kerala.html" class="mobile-link">Insurance Advisor in Kerala</a>
+        <a href="#footer-contact" class="mobile-link">Support &amp; Contact</a>
+        <button class="btn-primary w-full" type="button" id="mobileRegisterBtn">Register as Advisor</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="about-hero">
+      <div class="container">
+        <nav class="about-breadcrumb" aria-label="Breadcrumb">
+          <a href="../../index.html">
+            <i data-lucide="home" class="icon-xs"></i>
+            <span>Home</span>
+          </a>
+          <span aria-hidden="true">&rsaquo;</span>
+          <span>About Us</span>
+        </nav>
+
+        <div class="about-hero-grid">
+          <div>
+            <span class="about-eyebrow">
+              <i data-lucide="shield-check" class="icon-xs"></i>
+              About Pranavima
+            </span>
+            <h1 class="about-hero-title">
+              Empowering Bharat’s Insurance Advisors to Build <span>Trusted Careers</span>
+            </h1>
+            <p class="about-hero-desc">
+              Pranavima Insurance Broking Services Private Limited connects dedicated PoSP advisors and everyday families with transparent insurance choices from 51+ leading insurers — backed by instant digital issuance, fair payouts, and human claims support.
+            </p>
+            <div class="about-hero-actions">
+              <button type="button" class="btn-primary" data-open-register>Become a PoSP Advisor</button>
+              <a href="#office-location" class="btn-outline-light">
+                <i data-lucide="map-pin" class="icon-xs"></i>
+                Visit Our Office
+              </a>
+            </div>
+          </div>
+
+          <aside class="about-snapshot-card" aria-label="Company snapshot">
+            <div class="snapshot-brand-tile">
+              <img src="../../assets/images/branding/pranavima-logo.png" alt="Pranavima Insurance Broking Services" />
+            </div>
+            <ul class="snapshot-list">
+              <li>
+                <span class="snapshot-ico"><i data-lucide="award" class="icon-xs"></i></span>
+                <span><strong>Composite Broker</strong> — IRDAI Reg. No. 742 (Code: IRDA/ DB 797/ 19)</span>
+              </li>
+              <li>
+                <span class="snapshot-ico"><i data-lucide="map-pin" class="icon-xs"></i></span>
+                <span><strong>Headquartered in Gadag</strong> — Serving Karnataka, Kerala &amp; across India</span>
+              </li>
+              <li>
+                <span class="snapshot-ico"><i data-lucide="layers" class="icon-xs"></i></span>
+                <span><strong>Multi-line Platform</strong> — Motor, Life, Health, Commercial, Travel &amp; Home</span>
+              </li>
+              <li>
+                <span class="snapshot-ico"><i data-lucide="zap" class="icon-xs"></i></span>
+                <span><strong>100% Digital &amp; Zero Fee</strong> — Paperless onboarding &amp; instant policy issuance</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OVERLAPPING STATS BAR
+    ========================================================== -->
+    <section class="about-stats-section" aria-label="Pranavima milestones">
+      <div class="container">
+        <div class="about-stats-bar">
+          <div class="about-stat">
+            <strong>51+</strong>
+            <span>Partner Insurers</span>
+          </div>
+          <div class="about-stat">
+            <strong>29+</strong>
+            <span>Experience Centers</span>
+          </div>
+          <div class="about-stat">
+            <strong>5L+</strong>
+            <span>Registered Partners</span>
+          </div>
+          <div class="about-stat">
+            <strong>24M+</strong>
+            <span>Policies Sold</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OUR STORY / WHO WE ARE
+    ========================================================== -->
+    <section class="about-story-section" id="our-story">
+      <div class="container about-story-grid">
+        <div class="story-copy">
+          <span class="about-kicker">Who We Are</span>
+          <h2>Making Quality Insurance <span>Simple &amp; Accessible</span> for Every Family</h2>
+          <p>
+            Headquartered at Datta Nilaya, Vivekananda Road in Gadag, Karnataka, <strong>Pranavima Insurance Broking Services Private Limited</strong> was built on a straightforward belief: families make their best financial protection decisions when they have an honest, well-equipped local advisor by their side.
+          </p>
+          <p>
+            Traditional insurance distribution often left independent agents juggling separate insurer portals, slow paperwork, and delayed commissions. Pranavima brings 51+ trusted life, health, and general insurers onto one clean digital platform — so advisors spend less time on admin and more time protecting customers.
+          </p>
+
+          <div class="story-pillars">
+            <div class="story-pillar">
+              <span class="story-pillar-ico"><i data-lucide="handshake" class="icon-xs"></i></span>
+              <div>
+                <strong>Partner-First Model</strong>
+                <span>Zero upfront investment with lifelong renewal income</span>
+              </div>
+            </div>
+            <div class="story-pillar">
+              <span class="story-pillar-ico"><i data-lucide="smartphone" class="icon-xs"></i></span>
+              <div>
+                <strong>Paperless Technology</strong>
+                <span>Compare quotes &amp; issue policies from your phone</span>
+              </div>
+            </div>
+            <div class="story-pillar">
+              <span class="story-pillar-ico"><i data-lucide="headset" class="icon-xs"></i></span>
+              <div>
+                <strong>Dedicated RM Desk</strong>
+                <span>Personal guidance for quotes, renewals &amp; escalations</span>
+              </div>
+            </div>
+            <div class="story-pillar">
+              <span class="story-pillar-ico"><i data-lucide="heart-handshake" class="icon-xs"></i></span>
+              <div>
+                <strong>Claims Advocacy</strong>
+                <span>Structured support when families need it most</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="story-visual-card" aria-label="Pranavima corporate profile">
+          <div class="story-logo-box">
+            <img src="../../assets/images/branding/pranavima-logo.png" alt="Pranavima Insurance Broking Services" />
+          </div>
+          <div class="story-facts">
+            <div class="fact-row">
+              <span>Legal Entity</span>
+              <strong>Pranavima Insurance Broking Services Pvt. Ltd.</strong>
+            </div>
+            <div class="fact-row">
+              <span>License Category</span>
+              <strong>Composite Broker</strong>
+            </div>
+            <div class="fact-row">
+              <span>Registration No.</span>
+              <strong>742 (IRDA/ DB 797/ 19)</strong>
+            </div>
+            <div class="fact-row">
+              <span>Registered Office</span>
+              <strong>Gadag, Karnataka – 582101</strong>
+            </div>
+            <div class="fact-row">
+              <span>Support Hours</span>
+              <strong>10 AM – 8 PM (Mon – Sun)</strong>
+            </div>
+            <div class="fact-row">
+              <span>Contact Desk</span>
+              <strong>98765 43210 • hello@pranavima.com</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MISSION, VISION & CORE VALUES
+    ========================================================== -->
+    <section class="about-values-section" id="mission-values">
+      <div class="container">
+        <div class="about-section-head">
+          <span class="about-kicker">Our Purpose</span>
+          <h2 class="about-heading">Mission, Vision &amp; <span>Core Values</span></h2>
+          <p class="about-sub">Every product comparison, payout workflow, and advisor support interaction is guided by our commitment to trust, transparency, and long-term partnership.</p>
+        </div>
+
+        <div class="mv-grid">
+          <article class="mv-card mv-mission">
+            <div class="mv-ico" aria-hidden="true"><i data-lucide="target"></i></div>
+            <h3>Our Mission</h3>
+            <p>
+              To equip aspiring and experienced insurance advisors across India — from Gadag and Bangalore to every town in Kerala — with zero-investment digital tools, transparent commissions, and dependable claims support so they can guide every household toward confident financial protection.
+            </p>
+          </article>
+
+          <article class="mv-card mv-vision">
+            <div class="mv-ico" aria-hidden="true"><i data-lucide="compass"></i></div>
+            <h3>Our Vision</h3>
+            <p>
+              To become India’s most trusted partner-led insurance broking network, bridging the protection gap for millions of families by blending modern insurtech speed with warm, human advisory relationships.
+            </p>
+          </article>
+        </div>
+
+        <div class="values-grid">
+          <article class="value-card">
+            <div class="value-ico" aria-hidden="true"><i data-lucide="eye"></i></div>
+            <h4>Complete Transparency</h4>
+            <p>Clear policy terms, side-by-side comparisons, and honest commission tracking with zero hidden deductions.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-ico" aria-hidden="true"><i data-lucide="users"></i></div>
+            <h4>Partner-First Growth</h4>
+            <p>Built around the success of homemakers, retirees, youth, and full-time advisors growing independent careers.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-ico" aria-hidden="true"><i data-lucide="cpu"></i></div>
+            <h4>Digital Simplicity</h4>
+            <p>Fast mobile quotes, paperless KYC, instant policy PDFs, and automated renewal alerts built for everyday ease.</p>
+          </article>
+
+          <article class="value-card">
+            <div class="value-ico" aria-hidden="true"><i data-lucide="life-buoy"></i></div>
+            <h4>Claims Advocacy</h4>
+            <p>Dedicated motor and health claims desks that stand beside both advisors and policyholders during difficult moments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHAT WE OFFER (6 INSURANCE LINES)
+    ========================================================== -->
+    <section class="about-lines-section" id="insurance-lines">
+      <div class="container">
+        <div class="about-section-head">
+          <span class="about-kicker">What We Offer</span>
+          <h2 class="about-heading">Six Comprehensive <span>Insurance Verticals</span></h2>
+          <p class="about-sub">Advise individuals, families, and businesses across every major category from a single unified Pranavima advisor dashboard.</p>
+        </div>
+
+        <div class="lines-grid">
+          <a href="../posp/motor-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="car"></i></span>
+            <h3>Motor Insurance</h3>
+            <p>Compare car, two-wheeler, and commercial vehicle insurance plans with instant cashless garage networks and NCB protection.</p>
+            <span class="line-link">Explore Motor POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+
+          <a href="../posp/life-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="shield"></i></span>
+            <h3>Life Insurance</h3>
+            <p>Help families plan term protection, child education, retirement income, and wealth-building endowments with trusted insurers.</p>
+            <span class="line-link">Explore Life POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+
+          <a href="../posp/health-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="heart-pulse"></i></span>
+            <h3>Health Insurance</h3>
+            <p>Offer individual plans, family floaters, senior citizen policies, and critical illness riders backed by wide cashless hospital access.</p>
+            <span class="line-link">Explore Health POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+
+          <a href="../posp/other-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="building-2"></i></span>
+            <h3>Commercial Insurance</h3>
+            <p>Protect SMEs, shops, factories, fleets, and offices with fire, liability, marine, and group employee coverage solutions.</p>
+            <span class="line-link">Explore Commercial POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+
+          <a href="../posp/travel-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="plane"></i></span>
+            <h3>Travel Insurance</h3>
+            <p>Cover domestic flyers, international vacations, students, and senior travelers against medical emergencies and trip disruptions.</p>
+            <span class="line-link">Explore Travel POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+
+          <a href="../posp/home-insurance-posp.html" class="line-card">
+            <span class="line-ico" aria-hidden="true"><i data-lucide="home"></i></span>
+            <h3>Home Insurance</h3>
+            <p>Safeguard apartments, independent houses, and household contents from fire, burglary, floods, and natural calamities.</p>
+            <span class="line-link">Explore Home POSP <i data-lucide="arrow-right" class="icon-xs"></i></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         WHY PARTNER + NAME/PHONE LEAD FORM
+    ========================================================== -->
+    <section class="about-cta-section">
+      <div class="container about-cta-grid">
+        <div class="about-cta-copy">
+          <h2>Ready to Grow Your Career With <span>Pranavima</span>?</h2>
+          <p>
+            Whether you’re starting part-time from home or scaling an established financial advisory practice, our team supports you from IRDAI PoSP onboarding through every customer renewal.
+          </p>
+          <ul class="about-benefits-list">
+            <li><span class="chk-gold">✓</span> Free 15-hour IRDAI PoSP training</li>
+            <li><span class="chk-gold">✓</span> On-demand bank payouts</li>
+            <li><span class="chk-gold">✓</span> Instant quotes from 51+ insurers</li>
+            <li><span class="chk-gold">✓</span> Dedicated Relationship Manager</li>
+            <li><span class="chk-gold">✓</span> Zero investment or office needed</li>
+            <li><span class="chk-gold">✓</span> End-to-end claim assistance</li>
+          </ul>
+        </div>
+
+        <div class="about-lead-card" id="loginCard">
+          <h2 class="login-title">Connect With Our Team</h2>
+
+          <form id="leadForm" novalidate>
+            <div id="leadFormStep">
+              <div class="glass-input-stack">
+                <div>
+                  <label for="nameInput" class="sr-only">Enter your Full Name</label>
+                  <input
+                    type="text"
+                    id="nameInput"
+                    class="glass-input"
+                    placeholder="Enter your Full Name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div>
+                  <label for="mobileInput" class="sr-only">Enter 10-digit Phone Number</label>
+                  <input
+                    type="tel"
+                    id="mobileInput"
+                    class="glass-input"
+                    placeholder="Enter 10-digit Phone Number"
+                    maxlength="10"
+                    inputmode="numeric"
+                    autocomplete="tel"
+                    required
+                  />
+                </div>
+                  <div>
+                    <label for="cityInput" class="sr-only">Select your City</label>
+                    <select id="cityInput" class="glass-input glass-select" required>
+                      <option value="">Select your City</option>
+                      <option value="Bangalore">Bangalore</option>
+                      <option value="Kerala">Kerala</option>
+                      <option value="Gadag">Gadag</option>
+                      <option value="Kochi">Kochi (Kerala)</option>
+                      <option value="Thiruvananthapuram">Thiruvananthapuram (Kerala)</option>
+                      <option value="Kozhikode">Kozhikode (Kerala)</option>
+                      <option value="Mysuru">Mysuru</option>
+                      <option value="Hubballi">Hubballi</option>
+                      <option value="Mangaluru">Mangaluru</option>
+                      <option value="Other City">Other City</option>
+                    </select>
+                  </div>
+              </div>
+              <p class="login-error" id="loginError" role="alert"></p>
+              <p class="login-hint">
+                Our Pranavima advisor onboarding team will reach out to you on this number.
+              </p>
+              <button type="submit" class="btn-glass-submit" id="leadSubmitBtn">Submit</button>
+            </div>
+
+            <div id="loginSuccessStep" class="hidden login-success-box">
+              <div class="success-icon-ring"><i data-lucide="check"></i></div>
+              <h3>Thank you, <span id="submittedName"></span>!</h3>
+              <p>We received your details for <strong id="submittedPhone"></strong>. Our team will contact you shortly.</p>
+              <button type="button" class="btn-glass-submit" id="resetLoginBtn">Submit Another</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         OFFICE & REGIONAL PRESENCE
+    ========================================================== -->
+    <section class="about-presence-section" id="office-location">
+      <div class="container">
+        <div class="about-section-head">
+          <span class="about-kicker">Where We Operate</span>
+          <h2 class="about-heading">Headquarters &amp; <span>Regional Advisor Hubs</span></h2>
+          <p class="about-sub">Reach our headquarters in Gadag, Karnataka or explore our dedicated advisor communities in Bangalore and Kerala.</p>
+        </div>
+
+        <div class="presence-grid">
+          <article class="hq-card">
+            <span class="hq-badge"><i data-lucide="building" class="icon-xs"></i> Head Office</span>
+            <h3>Gadag, Karnataka</h3>
+            <div class="hq-map-wrap">
+              <iframe
+                title="Pranavima Head Office Location Map — Gadag, Karnataka"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=75.605%2C15.415%2C75.655%2C15.448&amp;layer=mapnik&amp;marker=15.4319%2C75.6311"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div class="hq-details">
+              <span><strong>Address:</strong> Datta Nilaya, 1st Floor, Vivekananda Road, Gadag, Karnataka, India, 582101</span>
+              <span><strong>Phone:</strong> <a href="tel:+919876543210">98765 43210</a> (10 AM – 8 PM, Mon – Sun)</span>
+              <span><strong>Email:</strong> <a href="mailto:hello@pranavima.com">hello@pranavima.com</a></span>
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Datta+Nilaya+Vivekananda+Road+Gadag+Karnataka+582101" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hub-card">
+            <span class="hub-badge"><i data-lucide="map-pin" class="icon-xs"></i> Regional Hub</span>
+            <h3>Bangalore Advisors</h3>
+            <p>
+              Serving IT professionals, homemakers, SMEs, and independent consultants across Whitefield, Electronic City, Indiranagar, Koramangala, Jayanagar, and Greater Bengaluru with digital onboarding and RM support.
+            </p>
+            <a href="../cities/insurance-advisor-bangalore.html" class="btn-primary">View Bangalore Page</a>
+          </article>
+
+          <article class="hub-card">
+            <span class="hub-badge"><i data-lucide="map-pin" class="icon-xs"></i> Regional Hub</span>
+            <h3>Kerala Advisors</h3>
+            <p>
+              Supporting certified PoSP advisors across Kochi, Thiruvananthapuram, Kozhikode, Thrissur, Kottayam, and Kannur with family health, motor, home, and NRI-focused travel insurance solutions.
+            </p>
+            <a href="../cities/insurance-advisor-kerala.html" class="btn-primary">View Kerala Page</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SHARED FOOTER
+  ========================================================== -->
+  <footer class="site-footer" id="footer-contact">
+    <div class="container">
+      <div class="footer-brand-bar">
+        <a href="../../index.html" class="brand-logo brand-logo-sm" aria-label="Pranavima Insurance Broking Services Home">
+          <img src="../../assets/images/branding/pranavima-logo.png" alt="Pranavima Insurance Broking Services" class="brand-logo-img brand-logo-img-sm" />
+        </a>
+        <span class="footer-brand-copy">Pranavima Insurance Broking Services Private Limited</span>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="about-us.html"><strong>About Us</strong></a></li>
+            <li><a href="../../index.html#features">Our Team</a></li>
+            <li><a href="#register" data-open-register>Careers</a></li>
+            <li><a href="#footer-contact">Privacy Policy</a></li>
+            <li><a href="contact-us.html">Contact Us</a></li>
+            <li><a href="../../index.html#partner-stories">Awards</a></li>
+            <li><a href="#office-location">Experience Center</a></li>
+            <li><a href="../../index.html#knowledge-hub">Newsletter</a></li>
+            <li><a href="../../index.html">Sitemap</a></li>
+            <li><a href="../../index.html#knowledge-hub">Articles</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Insurance Advisor in Cities</h4>
+          <ul>
+            <li><a href="../cities/insurance-advisor-bangalore.html">Insurance Advisor in Bangalore</a></li>
+            <li><a href="../cities/insurance-advisor-kerala.html">Insurance Advisor in Kerala</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Insurance POSP</h4>
+          <ul>
+            <li><a href="../posp/motor-insurance-posp.html">Become Motor Insurance Advisor</a></li>
+            <li><a href="../posp/life-insurance-posp.html">Become Life Insurance Advisor</a></li>
+            <li><a href="../posp/health-insurance-posp.html">Become Health Insurance Advisor</a></li>
+            <li><a href="../posp/other-insurance-posp.html">Commercial Insurance Advisor</a></li>
+            <li><a href="../posp/travel-insurance-posp.html">Become Travel Insurance Advisor</a></li>
+            <li><a href="../posp/home-insurance-posp.html">Become Home Insurance Advisor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col footer-contact-col">
+          <div class="contact-item">
+            <span class="contact-ico"><i data-lucide="phone"></i></span>
+            <div>
+              <a href="tel:+919876543210" class="contact-link">98765 43210</a>
+              <span class="contact-meta">10 AM to 8 PM (Monday - Sunday)</span>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-ico"><i data-lucide="mail"></i></span>
+            <a href="mailto:hello@pranavima.com" class="contact-link">hello@pranavima.com</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-ico"><i data-lucide="map-pin"></i></span>
+            <span class="contact-meta">Datta Nilaya, 1st Floor, Vivekananda Road, Gadag, Karnataka, India, 582101</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-regulatory">
+        <p>Pranavima Insurance Broking Services Private Limited</p>
+        <p>CIN: U74999HR2014PTC053454 | Registered Office - Datta Nilaya, 1st Floor, Vivekananda Road, Gadag, Karnataka, India, 582101</p>
+        <p>Pranavima is registered as a Composite Broker | Registration No. 742, Registration Code No. IRDA/ DB 797/ 19, Valid till 09/06/2027</p>
+        <p>License category - Composite Broker</p>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">
+          Copyright © 2026 <a href="../../index.html">Pranavima</a>. All rights reserved. <a href="#footer-contact">Legal Information</a>
+        </p>
+
+        <div class="social-row">
+          <span>Follow us on :</span>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg></a>
+            <a href="#" aria-label="X / Twitter"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" width="13" height="13" fill="currentColor"><path d="M23.5 6.5a3 3 0 0 0-2.1-2.1C19.5 4 12 4 12 4s-7.5 0-9.4.4A3 3 0 0 0 .5 6.5 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.5 3 3 0 0 0 2.1 2.1c1.9.4 9.4.4 9.4.4s7.5 0 9.4-.4a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.5zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       STICKY BOTTOM PROMO BAR & BACK-TO-TOP
+  ========================================================== -->
+  <div class="sticky-promo-bar" id="stickyPromoBar">
+    <div class="container promo-inner">
+      <div class="promo-copy">
+        <strong>Become an insurance advisor with Pranavima</strong>
+        <span>Free to join, easy to start.</span>
+      </div>
+      <div class="promo-actions">
+        <button type="button" class="btn-primary" data-open-register>Start Earning Now</button>
+      </div>
+      <button type="button" class="promo-close" id="promoCloseBtn" aria-label="Dismiss promo bar">×</button>
+    </div>
+  </div>
+
+  <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
+  </button>
+
+  <!-- =========================================================
+       REGISTER MODAL & TOAST
+  ========================================================== -->
+  <div class="modal-backdrop" id="registerModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close modal">×</button>
+      <span class="pill-badge pill-blue"><i data-lucide="user-plus" class="icon-xs"></i> PoSP Onboarding</span>
+      <h3 id="registerModalTitle">Register as a Pranavima Advisor</h3>
+      <p class="modal-sub">Start earning with zero investment and full training support from Pranavima.</p>
+      <form id="registerForm" class="modal-form">
+        <div class="form-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g. Rohan Mehta" required />
+        </div>
+        <div class="form-group">
+          <label for="regMobile">Mobile Number</label>
+          <input type="tel" id="regMobile" placeholder="10-digit mobile number" maxlength="10" required />
+        </div>
+        <div class="form-group">
+          <label for="regCity">Preferred City</label>
+          <select id="regCity" required>
+            <option value="Gadag">Gadag (Head Office)</option>
+            <option value="Bangalore">Bangalore</option>
+            <option value="Kerala">Kerala</option>
+            <option value="Other City">Other City</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary w-full">Get Started Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="appToast" role="status" aria-live="polite"></div>
+
+  <script src="../../js/script.js"></script>
+  <script src="../../js/about.js"></script>
+</body>
+</html>

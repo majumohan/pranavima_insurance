@@ -1,0 +1,817 @@
+/* =====================================================================
+   Pranavima Insurance Broking Services — About Us Page Stylesheet
+   Reuses global tokens, header, footer, modal & sticky bar styles
+   from style.css and motor.css
+   ===================================================================== */
+
+body.page-about {
+  padding-top: 68px;
+  padding-bottom: 64px;
+  background: #ffffff;
+}
+
+/* ---------- Hero Section ---------- */
+.about-hero {
+  position: relative;
+  background:
+    radial-gradient(circle at 82% 20%, rgba(56, 189, 248, 0.22) 0%, transparent 42%),
+    radial-gradient(circle at 12% 85%, rgba(245, 179, 1, 0.14) 0%, transparent 38%),
+    linear-gradient(135deg, #04245a 0%, #073377 52%, #0c4aa6 100%);
+  color: #ffffff;
+  padding: 26px 0 98px;
+  overflow: hidden;
+}
+
+.about-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.2px, transparent 1.2px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.about-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.about-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(226, 238, 255, 0.85);
+  margin-bottom: 34px;
+}
+
+.about-breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #ffffff;
+}
+
+.about-breadcrumb a:hover {
+  color: #fde047;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 1.22fr 0.78fr;
+  align-items: center;
+  gap: 48px;
+}
+
+.about-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fde047;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+.about-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.1vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin-bottom: 18px;
+}
+
+.about-hero-title span {
+  color: #f5b301;
+}
+
+.about-hero-desc {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgba(226, 238, 255, 0.9);
+  max-width: 600px;
+  margin-bottom: 28px;
+}
+
+.about-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.18);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Right Glass Trust Card */
+.about-snapshot-card {
+  background: rgba(10, 32, 68, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+}
+
+.snapshot-brand-tile {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.snapshot-brand-tile img {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
+}
+
+.snapshot-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.snapshot-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(241, 245, 249, 0.94);
+}
+
+.snapshot-ico {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(245, 179, 1, 0.18);
+  color: #f5b301;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* ---------- Overlapping Navy Stats Strip ---------- */
+.about-stats-section {
+  position: relative;
+  z-index: 10;
+  margin-top: -50px;
+  margin-bottom: 58px;
+}
+
+.about-stats-bar {
+  max-width: 980px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #04245a 0%, #073070 100%);
+  border-radius: 14px;
+  padding: 22px 28px;
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(4, 34, 82, 0.22);
+  border: 1px solid rgba(147, 197, 253, 0.18);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.about-stat {
+  text-align: center;
+  padding: 4px 12px;
+  position: relative;
+}
+
+.about-stat + .about-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: 1px;
+  background: rgba(147, 197, 253, 0.22);
+}
+
+.about-stat strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 800;
+  color: #f5b301;
+  line-height: 1.1;
+  margin-bottom: 4px;
+}
+
+.about-stat span {
+  font-size: 12px;
+  color: rgba(226, 238, 255, 0.86);
+}
+
+/* ---------- Shared Section Typography ---------- */
+.about-section-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 42px;
+}
+
+.about-kicker {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #146ef5;
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 5px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.about-heading {
+  font-family: var(--font-display);
+  font-size: clamp(25px, 2.8vw, 34px);
+  font-weight: 800;
+  color: #16243e;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.about-heading span {
+  color: #146ef5;
+}
+
+.about-sub {
+  font-size: 15px;
+  line-height: 1.65;
+  color: #4b5563;
+}
+
+/* ---------- Who We Are / Our Story ---------- */
+.about-story-section {
+  padding: 18px 0 72px;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.story-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.7vw, 34px);
+  font-weight: 800;
+  color: #16243e;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.story-copy h2 span {
+  color: #146ef5;
+}
+
+.story-copy p {
+  font-size: 14.8px;
+  line-height: 1.75;
+  color: #4b5563;
+  margin-bottom: 16px;
+}
+
+.story-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.story-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f5f9ff;
+  border: 1px solid #dbeafe;
+}
+
+.story-pillar-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #146ef5;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.story-pillar strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #16243e;
+  margin-bottom: 2px;
+}
+
+.story-pillar span {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.4;
+}
+
+.story-visual-card {
+  background: linear-gradient(155deg, #f0f6ff 0%, #ffffff 60%, #fef9e7 100%);
+  border: 1px solid #d7e6fb;
+  border-radius: 20px;
+  padding: 34px 30px;
+  box-shadow: 0 20px 50px rgba(4, 34, 82, 0.08);
+}
+
+.story-logo-box {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5edf8;
+  margin-bottom: 24px;
+}
+
+.story-logo-box img {
+  max-height: 58px;
+  width: auto;
+}
+
+.story-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fact-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed #cbd5e1;
+  font-size: 13px;
+}
+
+.fact-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.fact-row span {
+  color: #64748b;
+}
+
+.fact-row strong {
+  color: #0f2957;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* ---------- Mission, Vision & Core Values ---------- */
+.about-values-section {
+  background: #f6f9ff;
+  padding: 72px 0;
+  border-top: 1px solid #e6eef9;
+  border-bottom: 1px solid #e6eef9;
+}
+
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.mv-card {
+  border-radius: 16px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.mv-mission {
+  background: linear-gradient(135deg, #04245a 0%, #0b3c8f 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 36px rgba(4, 34, 82, 0.16);
+}
+
+.mv-vision {
+  background: #ffffff;
+  color: #16243e;
+  border: 1px solid #d7e6fb;
+  box-shadow: 0 12px 30px rgba(4, 34, 82, 0.06);
+}
+
+.mv-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.mv-mission .mv-ico {
+  background: rgba(245, 179, 1, 0.18);
+  color: #f5b301;
+}
+
+.mv-vision .mv-ico {
+  background: #eff6ff;
+  color: #146ef5;
+}
+
+.mv-card h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.mv-card p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  opacity: 0.9;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.value-card {
+  background: #ffffff;
+  border: 1px solid #e2ebf8;
+  border-radius: 14px;
+  padding: 24px 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  border-color: #93c5fd;
+  box-shadow: 0 16px 32px rgba(20, 110, 245, 0.09);
+}
+
+.value-ico {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #146ef5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.value-card h4 {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  color: #16243e;
+  margin-bottom: 8px;
+}
+
+.value-card p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+/* ---------- Insurance Lines (What We Offer) ---------- */
+.about-lines-section {
+  padding: 72px 0;
+  background: #ffffff;
+}
+
+.lines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.line-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2ebf8;
+  box-shadow: 0 8px 24px rgba(4, 34, 82, 0.04);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.line-card:hover {
+  transform: translateY(-4px);
+  border-color: #60a5fa;
+  box-shadow: 0 18px 36px rgba(20, 110, 245, 0.11);
+}
+
+.line-ico {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  color: #146ef5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.line-card h3 {
+  font-family: var(--font-display);
+  font-size: 17.5px;
+  font-weight: 700;
+  color: #16243e;
+  margin-bottom: 8px;
+}
+
+.line-card p {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #64748b;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.line-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #146ef5;
+}
+
+/* ---------- Why Partner With Pranavima + Lead Form ---------- */
+.about-cta-section {
+  background: linear-gradient(135deg, #04245a 0%, #09357e 100%);
+  color: #ffffff;
+  padding: 68px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-cta-grid {
+  display: grid;
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.about-cta-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 36px);
+  font-weight: 800;
+  line-height: 1.18;
+  margin-bottom: 14px;
+}
+
+.about-cta-copy h2 span {
+  color: #f5b301;
+}
+
+.about-cta-copy > p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(226, 238, 255, 0.88);
+  margin-bottom: 24px;
+}
+
+.about-benefits-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 18px;
+}
+
+.about-benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  color: #f1f5f9;
+}
+
+.chk-gold {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(245, 179, 1, 0.2);
+  color: #f5b301;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.about-lead-card {
+  width: 100%;
+  max-width: 410px;
+  margin-left: auto;
+  background: rgba(16, 40, 82, 0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 16px;
+  padding: 28px 26px;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Office & Presence Section ---------- */
+.about-presence-section {
+  padding: 72px 0;
+  background: #f8fbff;
+}
+
+.presence-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 0.85fr 0.85fr;
+  gap: 24px;
+}
+
+.hq-card,
+.hub-card {
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #d7e6fb;
+  padding: 24px;
+  box-shadow: 0 12px 30px rgba(4, 34, 82, 0.06);
+  display: flex;
+  flex-direction: column;
+}
+
+.hq-card h3,
+.hub-card h3 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  color: #16243e;
+  margin-bottom: 10px;
+}
+
+.hq-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0b1f3f;
+  background: #f5b301;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hub-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  color: #146ef5;
+  background: #eff6ff;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.hq-map-wrap {
+  position: relative;
+  height: 170px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  margin: 12px 0 14px;
+}
+
+.hq-map-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+.hq-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.hq-details a {
+  color: #146ef5;
+  font-weight: 600;
+}
+
+.hub-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #64748b;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.hub-card .btn-primary {
+  align-self: flex-start;
+  font-size: 13px;
+  padding: 10px 18px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .about-hero-grid,
+  .about-story-grid,
+  .about-cta-grid,
+  .presence-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .about-lead-card {
+    margin: 0;
+    max-width: 460px;
+  }
+  .about-stats-bar {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 0;
+  }
+  .about-stat:nth-child(3)::before {
+    display: none;
+  }
+  .mv-grid,
+  .lines-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  body.page-about {
+    padding-bottom: 92px;
+  }
+  .about-hero {
+    padding-bottom: 84px;
+  }
+  .story-pillars,
+  .mv-grid,
+  .values-grid,
+  .lines-grid,
+  .about-benefits-list {
+    grid-template-columns: 1fr;
+  }
+  .about-stat strong {
+    font-size: 25px;
+  }
+}
