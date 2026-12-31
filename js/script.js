@@ -7,6 +7,12 @@ const _pranavimaScriptEl =
 const ADVISOR_CONTACT_API_URL = _pranavimaScriptEl?.src
   ? new URL("../backend/api/advisor-contact.php", _pranavimaScriptEl.src).href
   : "backend/api/advisor-contact.php";
+const BLOGS_API_URL = _pranavimaScriptEl?.src
+  ? new URL("../backend/api/blogs.php", _pranavimaScriptEl.src).href
+  : "backend/api/blogs.php";
+const SITE_ROOT_URL = _pranavimaScriptEl?.src
+  ? new URL("../", _pranavimaScriptEl.src).href
+  : "";
 
 document.addEventListener("DOMContentLoaded", () => {
   if (window.lucide && typeof window.lucide.createIcons === "function") {
@@ -989,6 +995,27 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
 
+  function safeArticleImageUrl(relPath) {
+    if (typeof relPath !== "string") return "";
+    const trimmed = relPath.trim();
+    if (!trimmed || trimmed.includes("..") || trimmed.includes("\\")) return "";
+    if (!/^assets\/[a-zA-Z0-9_./-]+\.(jpg|jpeg|png|webp|gif)$/i.test(trimmed)) return "";
+    return SITE_ROOT_URL ? SITE_ROOT_URL + trimmed : trimmed;
+  }
+
+  function parseBlogContent(excerpt, htmlContent) {
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlContent || "", "text/html");
+    const listItems = Array.from(doc.querySelectorAll("li"))
+      .map((li) => (li.textContent || "").trim())
+      .filter(Boolean);
+    const paragraphs = Array.from(doc.querySelectorAll("p, h2, h3, h4"))
+      .map((el) => (el.textContent || "").trim())
+      .filter(Boolean);
+    const body = (excerpt && excerpt.trim()) || paragraphs.join(" ") || (doc.body.textContent || "").trim();
+    return { body, points: listItems };
+  }
+
   function openArticle(key) {
     const a = articles[key];
     if (!a) return;
@@ -996,16 +1023,21 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("articleModalImg").alt = a.title;
     document.getElementById("articleModalTitle").textContent = a.title;
     document.getElementById("articleModalBody").textContent = a.body;
-    document.getElementById("articleModalPoints").innerHTML = a.points
-      .map((pt) => `<li>${pt}</li>`)
-      .join("");
+    const pointsEl = document.getElementById("articleModalPoints");
+    pointsEl.textContent = "";
+    a.points.forEach((pt) => {
+      const li = document.createElement("li");
+      li.textContent = pt;
+      pointsEl.appendChild(li);
+    });
     openModal(articleModal);
   }
 
-  document.querySelectorAll("[data-article]").forEach((el) => {
+  function bindArticleTrigger(el) {
+    if (!el || el.dataset.articleBound === "1") return;
+    el.dataset.articleBound = "1";
     el.addEventListener("click", (e) => {
       if (el.tagName === "A") {
-        // Allow smooth scroll or open modal directly
         e.preventDefault();
       }
       openArticle(el.dataset.article);
@@ -1016,7 +1048,86 @@ document.addEventListener("DOMContentLoaded", () => {
         openArticle(el.dataset.article);
       }
     });
-  });
+  }
+
+  document.querySelectorAll("[data-article]").forEach(bindArticleTrigger);
+
+  // Sync Knowledge Hub articles live from backend/api/blogs.php (managed in Admin Dashboard)
+  const knowledgeGrid = document.querySelector("#knowledge-hub .knowledge-grid");
+  if (knowledgeGrid || document.querySelector("[data-article]")) {
+    fetch(BLOGS_API_URL, { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((payload) => {
+        if (!payload || !payload.success || !Array.isArray(payload.data)) return;
+
+        payload.data.forEach((post) => {
+          const slug = typeof post.slug === "string" ? post.slug.trim() : "";
+          const title = typeof post.title === "string" ? post.title.trim() : "";
+          if (!slug || !title) return;
+
+          const parsed = parseBlogContent(post.excerpt || "", post.content || "");
+          const imgUrl = safeArticleImageUrl(post.featured_image) || articles[slug]?.img || "";
+
+          articles[slug] = {
+            title,
+            img: imgUrl,
+            body: parsed.body,
+            points: parsed.points,
+          };
+
+          if (!knowledgeGrid) return;
+
+          const existingCard = knowledgeGrid.querySelector(
+            `.hub-card[data-article="${CSS.escape(slug)}"]`
+          );
+          if (existingCard) {
+            const img = existingCard.querySelector("img");
+            const h3 = existingCard.querySelector("h3");
+            const p = existingCard.querySelector("p");
+            if (img && imgUrl) {
+              img.src = imgUrl;
+              img.alt = title;
+            }
+            if (h3) h3.textContent = title;
+            if (p && parsed.body) {
+              p.textContent = parsed.body.length > 125
+                ? parsed.body.slice(0, 122).trimEnd() + "..."
+                : parsed.body;
+            }
+          } else {
+            const card = document.createElement("article");
+            card.className = "hub-card";
+            card.dataset.article = slug;
+            card.tabIndex = 0;
+
+            const media = document.createElement("div");
+            media.className = "hub-img-wrap";
+            const img = document.createElement("img");
+            img.src = imgUrl || (SITE_ROOT_URL + "assets/images/articles/hub-health.jpg");
+            img.alt = title;
+            img.loading = "lazy";
+            media.appendChild(img);
+
+            const heading = document.createElement("h3");
+            heading.textContent = title;
+
+            const desc = document.createElement("p");
+            desc.textContent = parsed.body.length > 125
+              ? parsed.body.slice(0, 122).trimEnd() + "..."
+              : parsed.body;
+
+            card.appendChild(media);
+            card.appendChild(heading);
+            card.appendChild(desc);
+            bindArticleTrigger(card);
+            knowledgeGrid.appendChild(card);
+          }
+        });
+      })
+      .catch(() => {
+        // Keep built-in fallback articles when server is offline
+      });
+  }
 
   document.getElementById("articleCtaBtn")?.addEventListener("click", () => {
     closeAllModals();

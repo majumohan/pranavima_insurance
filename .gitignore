@@ -1,0 +1,47 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Archives & local backups
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.bak
+*.sql.bak
+*.dump
+
+# Local environment & secret overrides
+.env
+.env.*
+backend/config/*.local.php
+
+# Logs, temp files & caches
+*.log
+error_log
+*.cache
+tmp/
+temp/
+*.tmp
+
+# Exported customer/lead data
+*.csv
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.sublime-workspace
+*.sublime-project
+*.swp
+*.swo
+*~
+
+# Package managers (if added later)
+vendor/
+node_modules/
